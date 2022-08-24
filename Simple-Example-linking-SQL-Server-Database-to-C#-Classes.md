@@ -4,6 +4,7 @@
 * 1.2 Create SP GetByID
 * 1.3 Create SP GetListCountries
 * 1.4 Create SP CountrySave
+* 1.5 Create SP CountryDelete
 2. **C# Code**
 * 2.1 Code BaseClass (Save)
 * 2.2 Code Country Class
@@ -126,6 +127,25 @@ BEGIN
 	END
 END
 ```
+## 1.5 Create Stored Procedure CountryDelete
+The stored procedure will delete the data in the database, based on the DBField.Iskey Fields
+
+```SQL
+-- =============================================
+-- Deleted the country information
+-- =============================================
+CREATE PROCEDURE [dbo].[CountryDelete]
+	@CountryID as nchar(2)
+AS
+BEGIN
+	-- SET NOCOUNT ON added to prevent extra result sets from
+	-- interfering with SELECT statements.
+	SET NOCOUNT ON;
+
+	DELETE FROM dbo.Countries WHERE dbo.Countries.ID = @CountryID;
+END
+
+```
 
 ## 2. C# Code
 The following code will showcase how easy you can link database fields to any of your classes
@@ -135,6 +155,8 @@ The base class will make it easy to reduce code when you have many classes to li
 The base class will contain the Save function.
 
 ```C#
+using CodeHelper.Core.Database.SqlServer;
+
 public class BaseClass
     {
         #region Properties
@@ -146,6 +168,11 @@ public class BaseClass
         {
             Database.Save(this, DBConnString);            
         }
+        public virtual void Delete()
+        {
+            Database.Delete(this, DBConnString);            
+        }
+
         #endregion        
     }
 ```
@@ -169,12 +196,12 @@ using System.Linq;
 
 namespace CodeHelperExamples
 {
-    [DBInfo("dbo.CountrySave","")]
+    [DBInfo("dbo.CountrySave","","dbo.CountryDelete")]
     public class Country : BaseClass
     {
         #region Properties
-        [DBField("CountryID")]    public string ID { get; set; } = "";
-        [DBField("CountryName")]  public string Name { get; set; } = "";
+        [DBField("CountryID",true,true)]  public string ID { get; set; } = "";
+        [DBField("CountryName")]          public string Name { get; set; } = "";
         #endregion
 
         #region Constructors
@@ -194,4 +221,7 @@ namespace CodeHelperExamples
 }
 ```
 
-**You are ready to use the classes**  Just make sure the **DBField** and used in the Stored Procedures, _SELECT databasesfield AS DBfield_ .....
+**You are ready to use the classes**  Just make sure the **DBField** and used in the Stored Procedures [SELECT databasesfield AS **DBfield_ **.....]
+
+**DBInfo** accepts Save Stored Procedure, the return field the Save Stored Procedure and the Delete Stored Procedure
+**DBField** accepts the Column Name used in the Stored Procedures, if yes or no the field has to be used in the Save Function and if the field is a Key Field or not (used with the Delete Function)
