@@ -1,6 +1,3 @@
-Welcome to the CodeHelper.Core.Database.SqlServer wiki!
-# Example linking SQL Server Database to C# Classes
-
 ## Table of Content
 1. Pre-requisites
 > 1.1 Create Table Countries
