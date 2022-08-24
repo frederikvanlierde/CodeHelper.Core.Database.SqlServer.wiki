@@ -1,13 +1,13 @@
 ## Table of Content
-1. Pre-requisites
-> 1.1 Create Table Countries
-> 1.2 Create SP GetByID
-> 1.3 Create SP GetListCountries
-> 1.4 Create SP CountrySave
-2. C# Code
-> 2.1 Code BaseClass (Save)
-> 2.2 Code Country Class
-> 2.3 Using inside your Code
+1. **Pre-requisites**
+* 1.1 Create Table Countries
+* 1.2 Create SP GetByID
+* 1.3 Create SP GetListCountries
+* 1.4 Create SP CountrySave
+2. **C# Code**
+* 2.1 Code BaseClass (Save)
+* 2.2 Code Country Class
+* 2.3 Using inside your Code
 
 ## 1. Pre-requisites
 The following code is the pre-requisites to follow the example.
